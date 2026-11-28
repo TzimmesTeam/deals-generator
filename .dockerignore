@@ -1,0 +1,8 @@
+.git
+.vscode
+out
+docs
+README.md
+coverage.*
+*.out
+*.test

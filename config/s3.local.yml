@@ -1,0 +1,23 @@
+# Подключение к S3 для генератора. Используется один файл на все портфели запуска.
+# Любое поле можно переопределить переменной окружения:
+#   S3_REGION, S3_ENDPOINT, S3_ACCESS_KEY_ID, S3_SECRET_ACCESS_KEY,
+#   S3_USE_PATH_STYLE, S3_RAW_BUCKET
+# Можно вообще не передавать файл (-s3-config) и задать всё через переменные окружения.
+
+# Регион. Для MinIO подойдёт любой, например us-east-1.
+region: "us-east-1"
+
+# Адрес S3. Здесь — MinIO внутри docker-сети.
+# Для запуска с хоста: http://localhost:9000. Для AWS S3 оставьте пустым.
+endpoint: "http://minio:9000"
+
+# Ключи доступа. Для локального MinIO — minioadmin/minioadmin.
+# Реальные ключи храните в переменных окружения, а не в файле.
+access_key_id: "minioadmin"
+secret_access_key: "minioadmin"
+
+# Адресация bucket в пути (http://host/bucket/key). Для MinIO — true.
+use_path_style: true
+
+# RAW-бакет, куда кладутся портфели.
+raw_bucket: "raw"

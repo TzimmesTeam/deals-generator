@@ -1,0 +1,24 @@
+# Генератор — одноразовый контейнер: создаёт портфели, кладёт их в RAW и завершается.
+# Работает в docker-сети, где запущен MinIO (см. networks ниже).
+# Запуск с конфигом по умолчанию:
+#   docker compose run --rm generator
+# Свои конфиги (один конфиг = один портфель), через запятую:
+#   docker compose run --rm generator -config /config/a.yml,/config/b.yml
+services:
+  generator:
+    build:
+      context: .
+      args:
+        GO_VERSION: "1.24.9"
+    environment:
+      S3_CONFIG_PATH: /config/s3.local.yml
+    volumes:
+      - ./config:/config:ro
+    command: ["-config", "${CONFIGS:-/config/portfolio.example.yml}"]
+    networks:
+      - data-prep
+
+networks:
+  data-prep:
+    external: true
+    name: data-prep_default
