@@ -136,6 +136,11 @@ func LoadPortfolio(path string) (*Portfolio, error) {
 		return nil, fmt.Errorf("parse config %s: %w", path, err)
 	}
 	cfg.Path = path
+	if dir := os.Getenv("GENERATOR_MARKET_DIR"); dir != "" {
+		if err := cfg.applyMarket(dir); err != nil {
+			return nil, fmt.Errorf("market snapshot: %w", err)
+		}
+	}
 	if err := cfg.Validate(); err != nil {
 		return nil, fmt.Errorf("invalid config %s: %w", path, err)
 	}
